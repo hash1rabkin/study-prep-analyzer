@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Prep Analyzer — Анализ подготовки к сессии</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 900px; margin: 36px auto; padding: 0 18px; color: #1f2933; line-height: 1.6; }
+    h1 { margin-bottom: 6px; }
+    .lead { color: #52606d; margin-top: 0; }
+    .card { background: #f8fafc; border: 1px solid #d9e2ec; border-radius: 10px; padding: 18px 22px; margin: 20px 0; }
+    img { max-width: 100%; border: 1px solid #d9e2ec; border-radius: 8px; margin-top: 10px; }
+    code { background: #eef2f6; padding: 2px 6px; border-radius: 4px; }
+    pre { background: #1f2933; color: #f8fafc; padding: 14px; border-radius: 8px; overflow-x: auto; }
+    a.btn { display: inline-block; background: #2b6cb0; color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 6px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Study Prep Analyzer</h1>
+  <p class="lead">Инструмент на Python (Pandas, Matplotlib, Plotly) для анализа подготовки к экзаменам и зачётам.</p>
+
+  <div class="card">
+    <h2>Зачем нужен проект</h2>
+    <p>Помогает студенту на основе CSV-журнала учебных сессий увидеть распределение времени по предметам, найти «зоны риска» по баллам, оценить эффективность форматов занятий и выявить перегрузки.</p>
+  </div>
+
+  <div class="card">
+    <h2>Возможности</h2>
+    <ul>
+      <li>Валидация и очистка CSV (нормализация названий, удаление дубликатов, заполнение пропусков медианой).</li>
+      <li>Расчёт эффективности (баллы/час) и поиск аномально долгих сессий по правилу IQR.</li>
+      <li>Две сводки (<code>groupby().agg()</code>) и 5 автоматических текстовых выводов.</li>
+      <li>Статические графики (PNG) и интерактивный график Plotly (HTML).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Пример визуализации</h2>
+    <img src="docs/subject_summary.png" alt="График часов подготовки и среднего балла по предметам">
+  </div>
+
+  <div class="card">
+    <h2>Быстрый запуск</h2>
+    <pre>pip install -r requirements.txt
+python main.py
+pytest -v</pre>
+    <p><a class="btn" href="https://github.com/hash1rabkin/study-prep-analyzer">Открыть репозиторий на GitHub</a></p>
+  </div>
+</body>
+</html>
